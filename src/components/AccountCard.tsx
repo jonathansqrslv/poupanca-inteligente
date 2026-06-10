@@ -4,7 +4,7 @@ import { ChevronRight, Landmark } from 'lucide-react';
 
 const Card = styled.div`
   background-color: #FFFFFF;
-  border-radius: 24px;
+  border-radius: 28px;
   padding: 28px;
   width: 100%;
   height: 220px;

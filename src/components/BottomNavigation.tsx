@@ -3,30 +3,33 @@ import styled from 'styled-components';
 import { Home, FileText, DollarSign, Heart, Menu } from 'lucide-react';
 
 const NavContainer = styled.nav`
-  position: absolute;
+  position: fixed;
   bottom: 0;
-  left: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  min-width: 360px;
   background-color: #FFFFFF;
-  height: 90px;
+  height: auto;
+  min-height: 88px;
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
-  padding-top: 12px;
+  padding: 16px 24px max(16px, env(safe-area-inset-bottom));
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
   z-index: 100;
-  border-radius: 0 0 0 0;
 `;
 
 const NavItem = styled.button<{ isActive?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px 12px;
+  padding: 8px;
   position: relative;
   
   &:active {
@@ -37,7 +40,7 @@ const NavItem = styled.button<{ isActive?: boolean }>`
 const IconContainer = styled.div<{ isActive?: boolean }>`
   width: 48px;
   height: 48px;
-  border-radius: 16px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;

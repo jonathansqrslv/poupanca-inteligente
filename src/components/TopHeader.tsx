@@ -4,7 +4,7 @@ import { Search, Bell, MessageCircle } from 'lucide-react';
 
 const HeaderContainer = styled.div`
   background-color: #003BFF;
-  height: 220px;
+  height: auto;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -22,7 +22,7 @@ const TopRow = styled.div`
 const UserInfo = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 `;
 
 const Avatar = styled.div`
@@ -41,8 +41,8 @@ const Avatar = styled.div`
 const Badge = styled.div`
   background-color: rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
-  padding: 6px 14px;
-  border-radius: 16px;
+  padding: 8px 16px;
+  border-radius: 20px;
   font-size: 14px;
   font-weight: 600;
 `;
@@ -50,7 +50,7 @@ const Badge = styled.div`
 const IconsRow = styled.div`
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 `;
 
 const IconButton = styled.button`
@@ -61,7 +61,7 @@ const IconButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  padding: 8px;
   
   &:hover {
     opacity: 0.8;
@@ -76,11 +76,13 @@ const IconButton = styled.button`
 interface TopHeaderProps {
   userInitials?: string;
   userLevel?: string;
+  children?: React.ReactNode;
 }
 
 const TopHeader: React.FC<TopHeaderProps> = ({ 
   userInitials = 'JS', 
-  userLevel = 'Nível 4' 
+  userLevel = 'Nível 4',
+  children
 }) => {
   return (
     <HeaderContainer>
@@ -101,6 +103,7 @@ const TopHeader: React.FC<TopHeaderProps> = ({
           </IconButton>
         </IconsRow>
       </TopRow>
+      {children}
     </HeaderContainer>
   );
 };

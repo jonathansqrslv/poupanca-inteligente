@@ -6,6 +6,7 @@ import QuickActions from './components/QuickActions';
 import AccountCard from './components/AccountCard';
 import CreditCardCard from './components/CreditCardCard';
 import InvestmentCard from './components/InvestmentCard';
+import SmartPiggyBankFeature from './components/SmartPiggyBankFeature';
 import BottomNavigation from './components/BottomNavigation';
 
 const AppContainer = styled.div`
@@ -23,9 +24,9 @@ const AppContainer = styled.div`
 
 const ContentArea = styled.div`
   background-color: #F1F2F4;
-  border-radius: 32px 32px 0 0;
-  margin-top: -32px;
-  padding: 32px 24px 120px 24px;
+  border-radius: 20px 20px 0 0;
+  margin-top: 0;
+  padding: 32px 24px 160px 24px;
   flex: 1;
   position: relative;
   z-index: 1;
@@ -83,8 +84,10 @@ const MobileBankApp: React.FC = () => {
 
   return (
     <AppContainer>
-      <TopHeader userInitials="JS" userLevel="Nível 4" />
-      
+      <TopHeader userInitials="JS" userLevel="Nível 4">
+        <SmartPiggyBankFeature />
+      </TopHeader>
+
       <ContentArea>
         <SectionHeader>
           <SectionTitle>Meu banco</SectionTitle>

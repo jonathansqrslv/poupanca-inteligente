@@ -1,17 +1,27 @@
 import React from 'react';
 import styled from 'styled-components';
-import { ArrowRight, DollarSign, Shield, ShoppingBag, PiggyBank } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPix } from '@fortawesome/free-brands-svg-icons';
+import { DollarSign, Shield, ShoppingBag, PiggyBank } from 'lucide-react';
 
 const ScrollContainer = styled.div`
   display: flex;
-  gap: 20px;
+  gap: 16px;
   overflow-x: auto;
-  padding: 4px 4px 16px 4px;
+  padding: 8px 0 16px 24px;
+  margin-left: -24px;
+  margin-right: -24px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   
   &::-webkit-scrollbar {
     display: none;
+  }
+  
+  &::after {
+    content: '';
+    flex-shrink: 0;
+    width: 24px;
   }
 `;
 
@@ -19,13 +29,13 @@ const ActionItem = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-width: 88px;
+  gap: 8px;
+  min-width: 80px;
 `;
 
 const ActionCard = styled.button`
-  width: 88px;
-  height: 88px;
+  width: 80px;
+  height: 80px;
   border-radius: 20px;
   background-color: #FFFFFF;
   border: none;
@@ -47,12 +57,12 @@ const ActionCard = styled.button`
 `;
 
 const ActionLabel = styled.span`
-  font-size: 13px;
+  font-size: 12px;
   color: #1F1F24;
   text-align: center;
   line-height: 1.3;
   font-weight: 500;
-  max-width: 88px;
+  max-width: 80px;
 `;
 
 interface QuickActionItemProps {
@@ -74,7 +84,7 @@ export const QuickActionItem: React.FC<QuickActionItemProps> = ({ icon, label, o
 
 const QuickActions: React.FC = () => {
   const actions = [
-    { icon: <ArrowRight />, label: 'Pix e transferir' },
+    { icon: <FontAwesomeIcon icon={faPix} size="lg" />, label: 'Pix e transferir' },
     { icon: <DollarSign />, label: 'Pagar' },
     { icon: <PiggyBank />, label: 'Cofrinhos' },
     { icon: <ShoppingBag />, label: 'Loja' },
