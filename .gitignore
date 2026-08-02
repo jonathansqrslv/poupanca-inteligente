@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Artefatos de ferramentas de IA
+.omo/
+.playwright-mcp/
+openspec/
+.agent/
+.codex/
+.gemini/
+.opencode/

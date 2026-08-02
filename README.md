@@ -45,3 +45,8 @@ npm run lint
 - Paleta de cores: Azul `#003BFF`, Laranja `#FF6200`, Cinza `#F1F2F4`
 - Interface minimalista e acessível
 - Sem sombras pesadas, cards limpos com bordas arredondadas
+
+## Deploy
+
+- **GitHub Pages:** https://jonathansqrslv.github.io/poupanca-inteligente/
+- O deploy é automático via GitHub Actions (workflow em `.github/workflows/deploy.yml`) a cada push na branch `main`.

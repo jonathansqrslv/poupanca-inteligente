@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const fadeInUp = keyframes`
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+`;
 
 const Overlay = styled.div<{ isOpen: boolean }>`
   position: fixed;
@@ -10,8 +15,8 @@ const Overlay = styled.div<{ isOpen: boolean }>`
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
   opacity: ${props => props.isOpen ? 1 : 0};
-  visibility: ${props => props.isOpen ? 'visible' : 'hidden'};
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: ${props => props.isOpen ? 'auto' : 'none'};
+  transition: opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 `;
 
 const Sheet = styled.div<{ isOpen: boolean }>`
@@ -24,7 +29,7 @@ const Sheet = styled.div<{ isOpen: boolean }>`
   padding: 24px;
   z-index: 1001;
   transform: translateY(${props => props.isOpen ? '0' : '100%'});
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
   max-width: 430px;
   margin: 0 auto;
 `;
@@ -99,6 +104,19 @@ const ImpactInfo = styled.div`
   border-radius: 12px;
 `;
 
+const AutomationCard = styled.div`
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F1F24;
+  margin-bottom: 24px;
+  padding: 20px 16px;
+  background-color: #F1F2F4;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.4;
+  animation: ${fadeInUp} 0.3s ease-out;
+`;
+
 const ButtonsRow = styled.div`
   display: flex;
   gap: 8px;
@@ -118,7 +136,7 @@ const PrimaryButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.2s ease;
+  transition: all 0.15s ease;
 
   &:active {
     opacity: 0.9;
@@ -139,7 +157,7 @@ const SecondaryButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease;
+  transition: all 0.15s ease;
 
   &:active {
     background-color: #F1F2F4;
@@ -150,16 +168,42 @@ const SecondaryButton = styled.button`
 interface SaveMoneyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: (amount: number) => void;
+  onAutomate?: () => void;
+  onDecline?: () => void;
 }
 
-const SaveMoneyModal: React.FC<SaveMoneyModalProps> = ({ isOpen, onClose, onConfirm }) => {
+const SaveMoneyModal: React.FC<SaveMoneyModalProps> = ({ isOpen, onClose, onConfirm, onAutomate, onDecline }) => {
   const [value, setValue] = useState('R$ 50,00');
+  const [step, setStep] = useState<'confirm' | 'automation'>('confirm');
+
+  const handleClose = () => {
+    setStep('confirm');
+    onClose();
+  };
 
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      handleClose();
     }
+  };
+
+  const handleConfirm = () => {
+    const numericValue = parseFloat(value.replace(/[R$\s.]/g, '').replace(',', '.'));
+    onConfirm(numericValue);
+    setStep('automation');
+  };
+
+  const handleAutomate = () => {
+    if (onAutomate) onAutomate();
+    setStep('confirm');
+    onClose();
+  };
+
+  const handleDecline = () => {
+    if (onDecline) onDecline();
+    setStep('confirm');
+    onClose();
   };
 
   return (
@@ -169,23 +213,38 @@ const SaveMoneyModal: React.FC<SaveMoneyModalProps> = ({ isOpen, onClose, onConf
         <SheetHeader>
           <DragHandle />
         </SheetHeader>
-        <SheetTitle>Confirmar valor</SheetTitle>
-        <InputGroup>
-          <Label>Valor a guardar</Label>
-          <Input
-            type="text"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-          />
-        </InputGroup>
-        <PiggyName>Viagem</PiggyName>
-        <ImpactInfo>
-          Você ainda terá R$ 70 disponíveis esta semana
-        </ImpactInfo>
-        <ButtonsRow>
-          <PrimaryButton onClick={onConfirm}>Confirmar</PrimaryButton>
-          <SecondaryButton onClick={onClose}>Cancelar</SecondaryButton>
-        </ButtonsRow>
+        {step === 'confirm' ? (
+          <>
+            <SheetTitle>Confirmar valor</SheetTitle>
+            <InputGroup>
+              <Label>Valor a guardar</Label>
+              <Input
+                type="text"
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+              />
+            </InputGroup>
+            <PiggyName>Viagem</PiggyName>
+            <ImpactInfo>
+              Você ainda terá R$ 70 disponíveis esta semana
+            </ImpactInfo>
+            <ButtonsRow>
+              <PrimaryButton onClick={handleConfirm}>Confirmar</PrimaryButton>
+              <SecondaryButton onClick={handleClose}>Cancelar</SecondaryButton>
+            </ButtonsRow>
+          </>
+        ) : (
+          <>
+            <SheetTitle>Confirmação</SheetTitle>
+            <AutomationCard>
+              Quer guardar esse valor automaticamente toda semana?
+            </AutomationCard>
+            <ButtonsRow>
+              <PrimaryButton onClick={handleAutomate}>Sim, automatizar</PrimaryButton>
+              <SecondaryButton onClick={handleDecline}>Agora não</SecondaryButton>
+            </ButtonsRow>
+          </>
+        )}
       </Sheet>
     </>
   );

@@ -75,17 +75,25 @@ const CardsContainer = styled.div`
 
 const MobileBankApp: React.FC = () => {
   const [showValues, setShowValues] = useState(true);
-  const [balance, setBalance] = useState('R$ 12.450,00');
+  const [rawBalance, setRawBalance] = useState(120);
+
+  const getDisplayBalance = () => {
+    if (!showValues) return 'R$ ••••••';
+    return `R$ ${rawBalance.toFixed(2).replace('.', ',')}`;
+  };
 
   const toggleValues = () => {
     setShowValues(!showValues);
-    setBalance(showValues ? 'R$ ••••••' : 'R$ 12.450,00');
+  };
+
+  const handleSave = (amount: number) => {
+    setRawBalance(prev => Math.max(0, prev - amount));
   };
 
   return (
     <AppContainer>
       <TopHeader userInitials="JS" userLevel="Nível 4">
-        <SmartPiggyBankFeature />
+        <SmartPiggyBankFeature onSave={handleSave} />
       </TopHeader>
 
       <ContentArea>
@@ -99,7 +107,7 @@ const MobileBankApp: React.FC = () => {
         <QuickActions />
 
         <CardsContainer>
-          <AccountCard balance={balance} />
+          <AccountCard balance={getDisplayBalance()} />
           <CreditCardCard description="Cartões com os benefícios de ser..." />
           <InvestmentCard />
         </CardsContainer>
